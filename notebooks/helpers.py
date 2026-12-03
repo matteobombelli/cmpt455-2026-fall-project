@@ -1,7 +1,7 @@
 """Shared code for the final-delivery notebooks.
 
-`Classification_Tuning.ipynb` and `Clustering_Outliers.ipynb` import from this file, so that every
-team member's model is loaded, scored and plotted in the same way.
+`Feature_Engineering.ipynb`, `Classification_Tuning.ipynb` and `Clustering_Outliers.ipynb` import from
+this file, so that the data is found and every model is loaded, scored and plotted in the same way.
 
 How a classifier is evaluated (guidelines 4.4 and 4.5):
 
@@ -15,6 +15,9 @@ How a classifier is evaluated (guidelines 4.4 and 4.5):
    months with that threshold.
 """
 import re
+import subprocess
+import sys
+import tempfile
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -73,6 +76,30 @@ def pretty_name(column):
 # ---------------------------------------------------------------------------
 # Data
 # ---------------------------------------------------------------------------
+
+# The notebooks that write the data files, in the order they have to run.
+WRITTEN_BY = {
+    "EDA_Preprocessing.ipynb": ["labeled.parquet", "train.parquet", "test.parquet",
+                                "train_encoded.parquet", "test_encoded.parquet"],
+    "Feature_Engineering.ipynb": ["train_final.parquet", "test_final.parquet"],
+}
+
+
+def ensure_data(*files):
+    """Check that the data files a notebook needs exist, and run the notebook that writes them if not.
+
+    After running the notebooks in order on one machine, the files are already there and nothing
+    happens. On Colab and Kaggle every notebook starts on an empty machine, so the earlier notebooks
+    are run from here first. `EDA_Preprocessing.ipynb` downloads the raw data, which takes a while.
+    """
+    for notebook, written in WRITTEN_BY.items():
+        if any(f in written and not (DATA / f).exists() for f in files):
+            print(f"{notebook} has not been run on this machine, running it first...")
+            subprocess.run(
+                [sys.executable, "-m", "nbconvert", "--to", "notebook", "--execute", notebook,
+                 "--output-dir", tempfile.mkdtemp(), "--ExecutePreprocessor.timeout=-1"],
+                cwd=Path(__file__).parent, check=True)
+
 
 @lru_cache(maxsize=None)
 def load_split(split, horizon):
