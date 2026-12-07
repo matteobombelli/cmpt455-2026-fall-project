@@ -16,7 +16,7 @@ Run the notebooks in `notebooks/` from that folder, top to bottom, in this order
 
 1. `EDA_Preprocessing.ipynb`: downloads the data, explores it, and builds `train_encoded.parquet` and `test_encoded.parquet`, the shared input for every model.
 2. Each member's model notebook, in any order:
-   - `04_muji_rf_hierarchical_elliptic.ipynb`: Random Forest, hierarchical clustering and Elliptic Envelope. It takes about 22 minutes on an 11-core laptop and about an hour on Colab, and saves its final numbers to `results/muji_results.json`.
+   - `04_muji_rf_hierarchical_elliptic.ipynb`: Random Forest, hierarchical clustering and Elliptic Envelope. It takes about 26 minutes on an 11-core laptop and about an hour on Colab, and saves its final numbers to `results/muji_results.json`.
 
 Each notebook's first code cell installs the packages it needs. To install them yourself, run `pip install -r requirements.txt`.
 
