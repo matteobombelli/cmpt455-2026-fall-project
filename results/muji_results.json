@@ -1,0 +1,335 @@
+{
+  "member": "Muji",
+  "label": "label_7d",
+  "split": {
+    "train": "2026-01 to 2026-04",
+    "test": "2026-05 to 2026-06"
+  },
+  "features": [
+    "smart_1_normalized",
+    "smart_3_normalized",
+    "smart_3_raw",
+    "smart_4_raw",
+    "smart_5_normalized",
+    "smart_5_raw",
+    "smart_187_raw",
+    "smart_188_raw",
+    "smart_193_raw",
+    "smart_197_raw",
+    "smart_198_raw",
+    "smart_226_raw",
+    "model_HGST_HUH721212ALN604",
+    "model_ST12000NM0008",
+    "model_TOSHIBA_MG07ACA14TA",
+    "datacenter_phx1",
+    "datacenter_sac0",
+    "datacenter_sac2"
+  ],
+  "classification": {
+    "method": "Random Forest",
+    "cv": "5-fold StratifiedGroupKFold by serial_number",
+    "lr_recall_used_for_threshold": 0.778,
+    "baseline": {
+      "params": "scikit-learn defaults",
+      "threshold": 0.5,
+      "cv_pr_auc": 0.0456,
+      "test": {
+        "accuracy": 0.9995,
+        "precision": 0.0182,
+        "recall": 0.0034,
+        "f1": 0.0057,
+        "roc_auc": 0.8063,
+        "pr_auc": 0.0462,
+        "rows flagged": 55,
+        "failing_drives_caught": "1 / 62"
+      }
+    },
+    "tuned": {
+      "params": {
+        "n_estimators": 100,
+        "min_samples_leaf": 1,
+        "max_samples": 0.3,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "class_weight": null
+      },
+      "threshold": 0.0023,
+      "cv_pr_auc": 0.0612,
+      "cv_pr_auc_std": 0.057,
+      "test": {
+        "accuracy": 0.975,
+        "precision": 0.0127,
+        "recall": 0.7816,
+        "f1": 0.025,
+        "roc_auc": 0.9216,
+        "pr_auc": 0.0608,
+        "rows flagged": 18042,
+        "failing_drives_caught": "54 / 62"
+      },
+      "fit_seconds": 3.1586
+    },
+    "team_protocol": {
+      "threshold_rule": "0.1% FPR on out-of-fold scores",
+      "params_from": "7-day search, reused for 3 and 30 days",
+      "results": {
+        "3 days / default": {
+          "threshold": 0.2,
+          "CV ROC AUC": 0.8815,
+          "CV recall": 0.169,
+          "CV recall std": 0.0975,
+          "test ROC AUC": 0.8041,
+          "test PR AUC": 0.0292,
+          "precision": 0.0497,
+          "recall": 0.0629,
+          "F1": 0.0556,
+          "FPR %": 0.0225,
+          "MCC": 0.0557,
+          "G-mean": 0.2508,
+          "TP": 9,
+          "FP": 172,
+          "FN": 134,
+          "failing drives alerted": "5 / 61",
+          "healthy drives alerted": "19 / 13058",
+          "recall at test FPR 0.1%": 0.2378,
+          "recall at test FPR 1%": 0.6084
+        },
+        "3 days / tuned": {
+          "threshold": 0.0633,
+          "CV ROC AUC": 0.9475,
+          "CV recall": 0.1433,
+          "CV recall std": 0.098,
+          "test ROC AUC": 0.9335,
+          "test PR AUC": 0.0322,
+          "precision": 0.0848,
+          "recall": 0.1329,
+          "F1": 0.1035,
+          "FPR %": 0.0268,
+          "MCC": 0.106,
+          "G-mean": 0.3645,
+          "TP": 19,
+          "FP": 205,
+          "FN": 124,
+          "failing drives alerted": "11 / 61",
+          "healthy drives alerted": "16 / 13058",
+          "recall at test FPR 0.1%": 0.2238,
+          "recall at test FPR 1%": 0.6643
+        },
+        "7 days / default": {
+          "threshold": 0.31,
+          "CV ROC AUC": 0.8796,
+          "CV recall": 0.1359,
+          "CV recall std": 0.0626,
+          "test ROC AUC": 0.8063,
+          "test PR AUC": 0.0462,
+          "precision": 0.0872,
+          "recall": 0.0512,
+          "F1": 0.0645,
+          "FPR %": 0.022,
+          "MCC": 0.0665,
+          "G-mean": 0.2262,
+          "TP": 15,
+          "FP": 157,
+          "FN": 278,
+          "failing drives alerted": "5 / 62",
+          "healthy drives alerted": "14 / 13054",
+          "recall at test FPR 0.1%": 0.2611,
+          "recall at test FPR 1%": 0.5931
+        },
+        "7 days / tuned": {
+          "threshold": 0.0973,
+          "CV ROC AUC": 0.9406,
+          "CV recall": 0.1189,
+          "CV recall std": 0.046,
+          "test ROC AUC": 0.9216,
+          "test PR AUC": 0.0608,
+          "precision": 0.1659,
+          "recall": 0.116,
+          "F1": 0.1365,
+          "FPR %": 0.024,
+          "MCC": 0.1384,
+          "G-mean": 0.3406,
+          "TP": 34,
+          "FP": 171,
+          "FN": 259,
+          "failing drives alerted": "9 / 62",
+          "healthy drives alerted": "12 / 13054",
+          "recall at test FPR 0.1%": 0.2594,
+          "recall at test FPR 1%": 0.6416
+        },
+        "30 days / default": {
+          "threshold": 0.46,
+          "CV ROC AUC": 0.8688,
+          "CV recall": 0.0896,
+          "CV recall std": 0.0583,
+          "test ROC AUC": 0.8704,
+          "test PR AUC": 0.0942,
+          "precision": 0.1214,
+          "recall": 0.0234,
+          "F1": 0.0393,
+          "FPR %": 0.0296,
+          "MCC": 0.0526,
+          "G-mean": 0.1531,
+          "TP": 17,
+          "FP": 123,
+          "FN": 708,
+          "failing drives alerted": "6 / 61",
+          "healthy drives alerted": "18 / 13030",
+          "recall at test FPR 0.1%": 0.1434,
+          "recall at test FPR 1%": 0.547
+        },
+        "30 days / tuned": {
+          "threshold": 0.2055,
+          "CV ROC AUC": 0.9058,
+          "CV recall": 0.1351,
+          "CV recall std": 0.0881,
+          "test ROC AUC": 0.9015,
+          "test PR AUC": 0.1283,
+          "precision": 0.2795,
+          "recall": 0.0883,
+          "F1": 0.1342,
+          "FPR %": 0.0397,
+          "MCC": 0.1563,
+          "G-mean": 0.2971,
+          "TP": 64,
+          "FP": 165,
+          "FN": 661,
+          "failing drives alerted": "11 / 61",
+          "healthy drives alerted": "10 / 13030",
+          "recall at test FPR 0.1%": 0.1297,
+          "recall at test FPR 1%": 0.6152
+        }
+      }
+    },
+    "feature_selection": {
+      "k_chosen_by_95pct_rule": 10,
+      "kept": [
+        "smart_193_raw",
+        "smart_197_raw",
+        "smart_198_raw",
+        "smart_5_raw",
+        "smart_187_raw",
+        "smart_1_normalized",
+        "smart_4_raw",
+        "smart_3_raw",
+        "smart_5_normalized",
+        "smart_3_normalized"
+      ],
+      "decision": "keep all 18 features",
+      "comparison": {
+        "all 18 features": {
+          "features": 18,
+          "CV PR-AUC": 0.0612,
+          "CV PR-AUC std": 0.057,
+          "threshold": 0.0023,
+          "test accuracy": 0.975,
+          "test precision": 0.0127,
+          "test recall": 0.7816,
+          "test f1": 0.025,
+          "test roc_auc": 0.9216,
+          "test pr_auc": 0.0608,
+          "test rows flagged": 18042,
+          "failing drives caught": "54 / 62",
+          "fit seconds": 3.2466,
+          "predict seconds": 0.1199
+        },
+        "top 10 features": {
+          "features": 10,
+          "CV PR-AUC": 0.0535,
+          "CV PR-AUC std": 0.0442,
+          "threshold": 0.0037,
+          "test accuracy": 0.9792,
+          "test precision": 0.0141,
+          "test recall": 0.7201,
+          "test f1": 0.0276,
+          "test roc_auc": 0.9196,
+          "test pr_auc": 0.0559,
+          "test rows flagged": 15006,
+          "failing drives caught": "47 / 62",
+          "fit seconds": 2.9342,
+          "predict seconds": 0.1157
+        }
+      }
+    }
+  },
+  "outliers": {
+    "method": "Elliptic Envelope, one per drive model",
+    "contamination": 0.02,
+    "train": {
+      "% flagged": 2.01,
+      "lift": 15.7,
+      "% positive rows caught": 31.4,
+      "failing drives caught": "35 / 106"
+    },
+    "test": {
+      "% flagged": 2.0643,
+      "lift": 18.6825,
+      "failing drives caught": "23 / 62"
+    }
+  },
+  "clustering": {
+    "method": "Ward hierarchical clustering on a 20,000-row sample, all rows assigned to the nearest centre",
+    "k": 6,
+    "scores_on_sample": {
+      "silhouette": 0.643,
+      "calinski-harabasz": 7445.0,
+      "davies-bouldin": 0.86,
+      "% in largest cluster": 56.1
+    },
+    "clusters": {
+      "1: Toshiba healthy": {
+        "rows": 845725,
+        "positive_rows": 174,
+        "lift": 0.5,
+        "% of all positives": 30.1,
+        "HGST_HUH721212ALN604": 0.0,
+        "ST12000NM0008": 0.0,
+        "TOSHIBA_MG07ACA14TA": 100.0
+      },
+      "2: Seagate errors": {
+        "rows": 71,
+        "positive_rows": 7,
+        "lift": 254.1,
+        "% of all positives": 1.2,
+        "HGST_HUH721212ALN604": 0.0,
+        "ST12000NM0008": 100.0,
+        "TOSHIBA_MG07ACA14TA": 0.0
+      },
+      "3: HGST errors": {
+        "rows": 19998,
+        "positive_rows": 223,
+        "lift": 28.7,
+        "% of all positives": 38.5,
+        "HGST_HUH721212ALN604": 88.0,
+        "ST12000NM0008": 8.0,
+        "TOSHIBA_MG07ACA14TA": 5.0
+      },
+      "4: Seagate errors": {
+        "rows": 10418,
+        "positive_rows": 96,
+        "lift": 23.7,
+        "% of all positives": 16.6,
+        "HGST_HUH721212ALN604": 2.0,
+        "ST12000NM0008": 98.0,
+        "TOSHIBA_MG07ACA14TA": 0.0
+      },
+      "5: HGST healthy": {
+        "rows": 176379,
+        "positive_rows": 12,
+        "lift": 0.2,
+        "% of all positives": 2.1,
+        "HGST_HUH721212ALN604": 100.0,
+        "ST12000NM0008": 0.0,
+        "TOSHIBA_MG07ACA14TA": 0.0
+      },
+      "6: Seagate healthy": {
+        "rows": 439435,
+        "positive_rows": 67,
+        "lift": 0.4,
+        "% of all positives": 11.6,
+        "HGST_HUH721212ALN604": 7.0,
+        "ST12000NM0008": 93.0,
+        "TOSHIBA_MG07ACA14TA": 0.0
+      }
+    }
+  }
+}
