@@ -1,6 +1,6 @@
 """Shared code for the final-delivery notebooks.
 
-`Feature_Engineering.ipynb`, `Classification_Tuning.ipynb` and `Clustering_Outliers.ipynb` import from
+`Feature_Engineering.ipynb`, `XGBoost_Classification_Tuning.ipynb` and `KMeans_kNNDistance.ipynb` import from
 this file, so that the data is found and every model is loaded, scored and plotted in the same way.
 
 How a classifier is evaluated (guidelines 4.4 and 4.5):

@@ -20,8 +20,8 @@ Run `EDA_Preprocessing.ipynb` first, then `Feature_Engineering.ipynb`. The other
 |---|---|---|
 | `EDA_Preprocessing.ipynb` | Data download, EDA, labels, train/test split and preprocessing | All |
 | `Feature_Engineering.ipynb` | Rolling features over the past 7 and 30 days | Matteo |
-| `Clustering_Outliers.ipynb` | K-Means clustering and k-NN distance outlier detection | Matteo |
-| `Classification_Tuning.ipynb` | XGBoost: cross-validation, hyperparameter tuning and feature selection | Matteo |
+| `KMeans_kNNDistance.ipynb` | K-Means clustering and k-NN distance outlier detection | Matteo |
+| `XGBoost_Classification_Tuning.ipynb` | XGBoost: cross-validation, hyperparameter tuning and feature selection | Matteo |
 | `DBSCAN.ipynb` | DBSCAN clustering | Huang |
 | `LOF.ipynb` | Local Outlier Factor outlier detection | Huang |
 | `LogisticRegression_Tuning.ipynb` | Logistic Regression: classification and hyperparameter tuning | Huang |
